@@ -249,7 +249,10 @@ def scan_files(root_dir: Path) -> list[Path]:
         rel_posix = item.relative_to(root_dir).as_posix()
         if is_supported_rel_path(rel_posix):
             files.append(item)
-    return sorted(files, key=lambda p: p.relative_to(root_dir).as_posix().lower())
+    return sorted(
+        files,
+        key=lambda p: (p.relative_to(root_dir).as_posix().lower(), p.relative_to(root_dir).as_posix()),
+    )
 
 
 def parse_gitattributes_lfs_patterns(root_dir: Path) -> list[str]:
@@ -372,6 +375,9 @@ def build_asset_url(rel_posix: str, storage: str) -> str:
     return f"https://raw.githubusercontent.com/{GITHUB_OWNER}/{GITHUB_REPO}/{GITHUB_BRANCH}/{encoded}"
 
 
+TEXT_ASSET_EXTENSIONS = {".txt", ".csv", ".md", ".srt", ".vtt"}
+
+
 def get_size_and_pointer_status(file_path: Path) -> tuple[int, bool]:
     st_size = file_path.stat().st_size
     if st_size < 512:
@@ -384,6 +390,11 @@ def get_size_and_pointer_status(file_path: Path) -> tuple[int, bool]:
                     if line.startswith("size "):
                         return int(line.split()[1]), True
         except (OSError, ValueError):
+            pass
+    if file_path.suffix.lower() in TEXT_ASSET_EXTENSIONS:
+        try:
+            return len(file_path.read_bytes().replace(b"\r\n", b"\n")), False
+        except OSError:
             pass
     return st_size, False
 

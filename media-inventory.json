@@ -23716,7 +23716,7 @@
       "type": "subtitle",
       "mime": "application/x-subrip",
       "category": "subtitles",
-      "size_bytes": 162,
+      "size_bytes": 155,
       "text_preview": "1 00:00:00,000 --> 00:00:04,000 Hola, bienvenidos a nuestra prueba de subtitulos. 2 00:00:04,000 --> 00:00:09,000 Este es el segundo subtitulo del video.",
       "description": "Subtitle 'test es 9s' for subtitle or video translation test (SRT).",
       "language": null,
@@ -31985,7 +31985,7 @@
       "type": "document",
       "mime": "text/plain",
       "category": "textInference",
-      "size_bytes": 2315,
+      "size_bytes": 2295,
       "text_preview": "Q1 2026 Sales Report Regional Sales Summary — January through March ┌─────────────────┬────────┬───────────┬────────────┬───────────────┬─────────────┐ │ Sales Rep │ Region │ Category │ Units Sold │ Unit Price($) │ Total ($) │ ├─────────────────┼────────┼───────────┼────────────┼",
       "description": "Document 'sales report' for text/document inference test (TXT).",
       "contains": [
