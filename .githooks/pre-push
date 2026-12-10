@@ -14,7 +14,7 @@ if [ -z "$PYTHON_BIN" ]; then
     exit 1
 fi
 
-"$PYTHON_BIN" update-media-inventory.py --check --check-committed
+"$PYTHON_BIN" scripts/update-media-inventory.py --check --check-committed
 
 if command -v git-lfs >/dev/null 2>&1; then
     git lfs pre-push "$@"

@@ -3,6 +3,6 @@ repos:
     hooks:
       - id: validate-media-inventory
         name: Ensure all media assets are present in media-inventory.json
-        entry: python update-media-inventory.py --check
+        entry: python scripts/update-media-inventory.py --check
         language: system
         pass_filenames: false

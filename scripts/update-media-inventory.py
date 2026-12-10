@@ -2,11 +2,11 @@
 """Build and validate media-inventory.json — single LLM-ready catalog of repository media assets.
 
 Usage:
-  python update-media-inventory.py                    # Add new/changed assets & preserve existing rich metadata
-  python update-media-inventory.py --reprobe          # Re-extract technical specs for all assets
-  python update-media-inventory.py --refresh-auto     # Regenerate default descriptions/tags/contains for all assets
-  python update-media-inventory.py --check            # Verify working-tree assets match media-inventory.json
-  python update-media-inventory.py --check-committed  # Verify HEAD commit assets match committed media-inventory.json
+  python scripts/update-media-inventory.py                    # Add new/changed assets & preserve existing rich metadata
+  python scripts/update-media-inventory.py --reprobe          # Re-extract technical specs for all assets
+  python scripts/update-media-inventory.py --refresh-auto     # Regenerate default descriptions/tags/contains for all assets
+  python scripts/update-media-inventory.py --check            # Verify working-tree assets match media-inventory.json
+  python scripts/update-media-inventory.py --check-committed  # Verify HEAD commit assets match committed media-inventory.json
 
 Image entries carry a visual description in 'alt_text'. It is written by hand or by a one-off vision pass
 (the script cannot see pixels), is kept across runs including --refresh-auto, and is reset to null when the
@@ -41,7 +41,7 @@ except ImportError:
     docx = None
 
 
-WORKSPACE_ROOT = Path(__file__).resolve().parent
+WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
 INVENTORY_FILE = "media-inventory.json"
 GITHUB_OWNER = "adilentiq"
 GITHUB_REPO = "test-images"
@@ -970,7 +970,7 @@ def check_working_tree(root_dir: Path) -> int:
     inv_path = root_dir / INVENTORY_FILE
     if not inv_path.is_file():
         print(
-            f"ERROR: {INVENTORY_FILE} is missing. Run 'python update-media-inventory.py' first.",
+            f"ERROR: {INVENTORY_FILE} is missing. Run 'python scripts/update-media-inventory.py' first.",
             file=sys.stderr,
         )
         return 1
@@ -1003,7 +1003,7 @@ def check_working_tree(root_dir: Path) -> int:
             sample = ", ".join(changed_size[:10])
             print(f"  Modified size_bytes ({len(changed_size)}): {sample}", file=sys.stderr)
         print(
-            f"Run 'python update-media-inventory.py' and stage {INVENTORY_FILE}.",
+            f"Run 'python scripts/update-media-inventory.py' and stage {INVENTORY_FILE}.",
             file=sys.stderr,
         )
         return 1
@@ -1013,7 +1013,7 @@ def check_working_tree(root_dir: Path) -> int:
     if existing_raw != rendered:
         print(
             f"ERROR: {INVENTORY_FILE} has stale computed fields or formatting. "
-            f"Run 'python update-media-inventory.py' and stage {INVENTORY_FILE}.",
+            f"Run 'python scripts/update-media-inventory.py' and stage {INVENTORY_FILE}.",
             file=sys.stderr,
         )
         return 1
@@ -1040,7 +1040,7 @@ def check_committed_head(root_dir: Path) -> int:
     if INVENTORY_FILE not in head_files:
         print(
             f"ERROR: {INVENTORY_FILE} is not committed in HEAD. "
-            f"Run 'python update-media-inventory.py', commit {INVENTORY_FILE}, and push again.",
+            f"Run 'python scripts/update-media-inventory.py', commit {INVENTORY_FILE}, and push again.",
             file=sys.stderr,
         )
         return 1
@@ -1075,7 +1075,7 @@ def check_committed_head(root_dir: Path) -> int:
             sample = ", ".join(orphaned[:10]) + (f" (+{len(orphaned) - 10} more)" if len(orphaned) > 10 else "")
             print(f"  Deleted assets still in committed {INVENTORY_FILE} ({len(orphaned)}): {sample}", file=sys.stderr)
         print(
-            f"Run 'python update-media-inventory.py', commit {INVENTORY_FILE}, and push again.",
+            f"Run 'python scripts/update-media-inventory.py', commit {INVENTORY_FILE}, and push again.",
             file=sys.stderr,
         )
         return 1

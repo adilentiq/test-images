@@ -14,7 +14,7 @@ if [ -z "$PYTHON_BIN" ]; then
     exit 1
 fi
 
-"$PYTHON_BIN" update-media-inventory.py --check
+"$PYTHON_BIN" scripts/update-media-inventory.py --check
 
 if ! git diff --quiet -- media-inventory.json; then
     echo "ERROR: media-inventory.json has unstaged changes. Run 'git add media-inventory.json' before committing." >&2

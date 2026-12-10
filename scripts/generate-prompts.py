@@ -226,7 +226,7 @@ def main():
     prompt_objects = [{"positivePrompt": p} for p in unique_prompts]
     
     # Read existing prompts.json
-    prompts_file = Path(__file__).parent / "prompts.json"
+    prompts_file = Path(__file__).resolve().parent.parent / "prompts" / "prompts.json"
     with open(prompts_file, 'r', encoding='utf-8') as f:
         data = json.load(f)
     

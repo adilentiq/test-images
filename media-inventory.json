@@ -36390,30 +36390,6 @@
       ]
     },
     {
-      "path": "video-avi.avi",
-      "url": "https://media.githubusercontent.com/media/adilentiq/test-images/main/video-avi.avi",
-      "storage": "lfs",
-      "type": "video",
-      "mime": "video/x-msvideo",
-      "category": "root",
-      "size_bytes": 742478,
-      "width": 480,
-      "height": 270,
-      "duration_seconds": 30.61,
-      "frame_rate": 30.0,
-      "has_audio": true,
-      "description": "Video 'video avi' for root-level media test (480x270, 30.61s, with audio, AVI).",
-      "transcript": null,
-      "language": null,
-      "contains": [
-        "avi"
-      ],
-      "tags": [
-        "video",
-        "avi"
-      ]
-    },
-    {
       "path": "video/4_sec_video_lipsync.mp4",
       "url": "https://media.githubusercontent.com/media/adilentiq/test-images/main/video/4_sec_video_lipsync.mp4",
       "storage": "lfs",
@@ -38162,6 +38138,32 @@
       "tags": [
         "video",
         "mp4",
+        "format"
+      ]
+    },
+    {
+      "path": "video/format/video-avi.avi",
+      "url": "https://media.githubusercontent.com/media/adilentiq/test-images/main/video/format/video-avi.avi",
+      "storage": "lfs",
+      "type": "video",
+      "mime": "video/x-msvideo",
+      "category": "video",
+      "size_bytes": 742478,
+      "width": 480,
+      "height": 270,
+      "duration_seconds": 30.61,
+      "frame_rate": 30.0,
+      "has_audio": true,
+      "description": "Video 'video avi' for video processing or generation test (480x270, 30.61s, with audio, AVI).",
+      "transcript": null,
+      "language": null,
+      "contains": [
+        "format",
+        "avi"
+      ],
+      "tags": [
+        "video",
+        "avi",
         "format"
       ]
     },
