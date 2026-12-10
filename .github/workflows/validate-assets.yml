@@ -1,0 +1,14 @@
+name: Validate media inventory
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify media-inventory.json
+        run: python3 update-media-inventory.py --check --check-committed
+
