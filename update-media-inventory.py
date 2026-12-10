@@ -7,6 +7,10 @@ Usage:
   python update-media-inventory.py --refresh-auto     # Regenerate default descriptions/tags/contains for all assets
   python update-media-inventory.py --check            # Verify working-tree assets match media-inventory.json
   python update-media-inventory.py --check-committed  # Verify HEAD commit assets match committed media-inventory.json
+
+Image entries carry a visual description in 'alt_text'. It is written by hand or by a one-off vision pass
+(the script cannot see pixels), is kept across runs including --refresh-auto, and is reset to null when the
+file's size changes.
 """
 
 from __future__ import annotations
@@ -818,6 +822,10 @@ def assemble_entry(
         if (use_existing_semantics and isinstance(existing.get("tags"), list))
         else default_tags
     )
+    # Hand-written fields (alt_text, transcript, language) are never auto-generated, so --refresh-auto keeps them.
+    manual = existing or {}
+    # alt_text describes the pixels; drop it when the file content changed so it is not silently stale.
+    alt_text = manual.get("alt_text") if manual.get("size_bytes") == size_bytes else None
 
     entry: dict = {
         "path": path_str,
@@ -834,7 +842,7 @@ def assemble_entry(
         entry["height"] = specs.get("height")
         entry["has_alpha"] = specs.get("has_alpha")
         entry["description"] = description
-        entry["alt_text"] = existing.get("alt_text") if use_existing_semantics else None
+        entry["alt_text"] = alt_text
         entry["caption"] = (
             existing.get("caption")
             if (use_existing_semantics and "caption" in existing)
@@ -847,8 +855,8 @@ def assemble_entry(
         entry["sample_rate"] = specs.get("sample_rate")
         entry["channels"] = specs.get("channels")
         entry["description"] = description
-        entry["transcript"] = existing.get("transcript") if use_existing_semantics else None
-        entry["language"] = existing.get("language") if use_existing_semantics else None
+        entry["transcript"] = manual.get("transcript")
+        entry["language"] = manual.get("language")
         entry["contains"] = contains
         entry["tags"] = tags
     elif asset_type == "video":
@@ -858,8 +866,8 @@ def assemble_entry(
         entry["frame_rate"] = specs.get("frame_rate")
         entry["has_audio"] = specs.get("has_audio")
         entry["description"] = description
-        entry["transcript"] = existing.get("transcript") if use_existing_semantics else None
-        entry["language"] = existing.get("language") if use_existing_semantics else None
+        entry["transcript"] = manual.get("transcript")
+        entry["language"] = manual.get("language")
         entry["contains"] = contains
         entry["tags"] = tags
     elif asset_type in {"document", "subtitle"}:
@@ -870,7 +878,7 @@ def assemble_entry(
         )
         entry["description"] = description
         if asset_type == "subtitle":
-            entry["language"] = existing.get("language") if use_existing_semantics else None
+            entry["language"] = manual.get("language")
         entry["contains"] = contains
         entry["tags"] = tags
     elif asset_type == "archive":
